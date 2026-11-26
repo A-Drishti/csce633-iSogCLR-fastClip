@@ -1,0 +1,10 @@
+# Install PyTorch matching your CUDA first, e.g.:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+torch>=2.1
+torchvision>=0.16
+timm>=0.9
+transformers>=4.36,<5   # 5.x needs torch>=2.6; the cu121 wheels stop at torch 2.5.1
+opencv-python-headless
+pillow
+numpy
+matplotlib

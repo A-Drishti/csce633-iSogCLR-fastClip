@@ -1,0 +1,27 @@
+# Model checkpoints: ~360 MB-1 GB each; GitHub rejects files over 100 MB
+*.pth
+*.pt
+*.tmp
+
+# Data and archives
+datasets/
+*.tar
+*.tar.gz
+*.zip
+
+# Machine-specific files (generated on each machine)
+data_flags.txt
+hprc/env.sh
+venv/
+.venv/
+hf_cache/
+logs/
+*.out
+
+# Python / editor
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.DS_Store
+Thumbs.db

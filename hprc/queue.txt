@@ -1,0 +1,6 @@
+isogclr adamw
+fastclip_v3 adamw
+isogclr lamb
+fastclip_v3 lamb
+isogclr lion
+fastclip_v3 lion
