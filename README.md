@@ -111,4 +111,4 @@ Model checkpoints (`checkpoint_best.pth`, about 360 MB each) are not stored in t
 - X. Chen et al., "Symbolic Discovery of Optimization Algorithms" (Lion), NeurIPS 2023.
 - Y. You et al., "Large Batch Optimization for Deep Learning: Training BERT in 76 Minutes" (LAMB), ICLR 2020.
 
-*[Acknowledgment: replace this line with the exact wording from https://hprc.tamu.edu/research/citations.html]* Portions of this research were conducted with the advanced computing resources provided by Texas A&M High Performance Research Computing.
+Acknowledgement: Portions of this research were conducted with the advanced computing resources provided by Texas A&M High Performance Research Computing.
