@@ -82,6 +82,12 @@ The learned global temperature drops steadily as ρ increases, from 0.074 at ρ 
 4. **A too-high learning rate with Lion or LAMB causes a collapse.** It happened with iSogCLR at Lion 1e-4 and LAMB 4e-3. In both runs every per-sample temperature dropped to its lower bound (0.005), and the embeddings stopped carrying information. LAMB 4e-3 reached only 0.6% ImageNet top-1 (chance is 0.1%). The Lion 1e-4 run peaked after epoch 1 (5.55) and was stopped at epoch 15 when its loss turned into NaN.
 5. **Training cost** is about 115 s per epoch on an A100 for AdamW, about 123 s for Lion and about 137 s for LAMB, with peak memory around 14 GB.
 
+| Metric | CLIP | SogCLR | iSogCLR | FastCLIP-v3 |
+|---|---:|---:|---:|---:|
+| ImageNet Zero-Shot Top-1 | 21.15 | 24.16 | 26.53 | **27.10** |
+| ImageNet Top-5 | 39.89 | 43.42 | 47.2 | **47.5** |
+| COCO R-Mean (6 Recalls) | ≈25.7 | ≈27.6 | 27.75 (28.59 at lr = 5e-5) | **28.77** |
+
 ## Limitations
 
 - **One seed per setting.** Differences of about 0.5 points or less, including the gap between the two best results, aren't conclusive.
