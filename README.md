@@ -23,15 +23,21 @@ Both losses estimate the full-dataset contrastive denominator with per-sample mo
 
 ## Results
 
-### Best setting per method
+### Best setting per method (mean ± std over 3 seeds)
 
 | Method | Optimizer | Setting | I2T R@1 | T2I R@1 | IN top-1 | **Score** |
 |---|---|---|---|---|---|---|
-| FastCLIP-v3 | AdamW | lr 1e-4, ρ 5.5 | 13.54 | 10.94 | 27.10 | **17.19** |
-| iSogCLR | AdamW | lr 1e-4, weight decay 0.1 | 14.42 | 10.15 | 26.53 | **17.03** |
-| iSogCLR | AdamW | lr 5e-5 | 14.72 | 10.51 | 25.76 | 17.00 |
+| FastCLIP-v3 | AdamW | lr 1e-4, ρ 5.5 | 14.18 ± 0.88 | 11.09 ± 0.19 | 27.39 ± 0.31 | **17.55 ± 0.38** |
+| iSogCLR | AdamW | lr 1e-4, weight decay 0.1 | 14.48 ± 0.19 | 10.19 ± 0.19 | 26.42 ± 0.15 | **17.03 ± 0.04** |
 
-With default settings (lr 2e-4), FastCLIP-v3 led iSogCLR by 1.1 points (16.67 vs 15.56). After tuning the gap is **0.16 points**, which is within the run-to-run noise of a single seed. The tuning helped iSogCLR more (+1.47) than FastCLIP-v3 (+0.52).
+Each best setting was trained with seeds 2024, 1 and 2. The individual scores were 17.19, 17.95 and 17.52 for FastCLIP-v3, and 17.03, 17.00 and 17.07 for iSogCLR.
+- **FastCLIP-v3 leads by 0.52 points on average,** and every FastCLIP-v3 seed beats every iSogCLR seed.
+- **Where the lead comes from:** ImageNet zero-shot (+0.97) and text-to-image retrieval (+0.90). There, too, every FastCLIP-v3 seed beats every iSogCLR seed. On image-to-text retrieval iSogCLR is slightly ahead (−0.30), but the seeds overlap.
+- **Significance:** with only 3 seeds, the score difference is not statistically significant (Welch t-test, t = 2.35, df ≈ 2, p ≈ 0.14).
+- **Stability:** iSogCLR is much more consistent across seeds (std 0.04) than FastCLIP-v3 (std 0.38).
+- **Tuning gains:** with default settings (lr 2e-4), FastCLIP-v3 led iSogCLR by 1.1 points (16.67 vs 15.56). Tuning raised iSogCLR by +1.47 and FastCLIP-v3 by +0.88 on the seed means.
+
+Two extra single-seed runs did not beat these settings: iSogCLR with lr 5e-5 and weight decay 0.1 scored 17.07, and FastCLIP-v3 with lr 5e-5 and ρ 5.5 scored 17.35. The best single checkpoint is FastCLIP-v3 seed 1, with a validation score of 17.95.
 
 ### Optimizer comparison (best learning rate tried for each)
 
@@ -57,9 +63,9 @@ The default learning rates are in bold. FastCLIP-v3 was not run at AdamW 5e-5, L
 | lr 2e-4 (default) | 15.56 | 16.67 |
 | lr 4e-4 | 13.60 | 14.12 |
 | weight decay 0.1 (lr 2e-4) | 15.81 | — |
-| lr 1e-4 + weight decay 0.1 | **17.03** | — |
+| lr 1e-4 + weight decay 0.1 | **17.03** (3-seed mean 17.03) | — |
 | lr 1e-4 + ρ 5.0 (default 6.0) | 16.29 | — |
-| lr 1e-4 + ρ 5.5 (default 6.5) | — | **17.19** |
+| lr 1e-4 + ρ 5.5 (default 6.5) | — | **17.19** (3-seed mean 17.55) |
 
 ### ρ controls FastCLIP-v3's learned temperature
 
@@ -78,19 +84,13 @@ The learned global temperature drops steadily as ρ increases, from 0.074 at ρ 
 
 1. **Learning rate mattered more than the choice of loss.** Halving AdamW's learning rate from 2e-4 to 1e-4 gained +1.2 points for iSogCLR. That's more than the default-settings gap between the two losses.
 2. **iSogCLR tends to overfit the 100k pairs.** At lr 1e-4 and 2e-4 its best epoch is 15, after which the validation score declines. A lower learning rate (best at epoch 21) or stronger weight decay (best at epoch 17) delays this and gives the best iSogCLR results. FastCLIP-v3 usually peaks at epochs 25–29.
-3. **The two losses end up essentially tied once tuned:** 17.19 vs 17.03. FastCLIP-v3 is more robust to the default learning rate, and it trains slightly better with Lion.
+3. **Once tuned, FastCLIP-v3 stays slightly ahead:** 17.55 ± 0.38 vs 17.03 ± 0.04 over 3 seeds. It leads in all three seeds, but the difference is not significant at n = 3 (p ≈ 0.14). FastCLIP-v3 is also more robust to the default learning rate and trains better with Lion. iSogCLR gives more consistent results across seeds.
 4. **A too-high learning rate with Lion or LAMB causes a collapse.** It happened with iSogCLR at Lion 1e-4 and LAMB 4e-3. In both runs every per-sample temperature dropped to its lower bound (0.005), and the embeddings stopped carrying information. LAMB 4e-3 reached only 0.6% ImageNet top-1 (chance is 0.1%). The Lion 1e-4 run peaked after epoch 1 (5.55) and was stopped at epoch 15 when its loss turned into NaN.
 5. **Training cost** is about 115 s per epoch on an A100 for AdamW, about 123 s for Lion and about 137 s for LAMB, with peak memory around 14 GB.
 
-| Metric | CLIP | SogCLR | iSogCLR | FastCLIP-v3 |
-|---|---:|---:|---:|---:|
-| ImageNet Zero-Shot Top-1 | 21.15 | 24.16 | 26.53 | **27.10** |
-| ImageNet Top-5 | 39.89 | 43.42 | 47.2 | **47.5** |
-| COCO R-Mean (6 Recalls) | ≈25.7 | ≈27.6 | 27.75 (28.59 at lr = 5e-5) | **28.77** |
-
 ## Limitations
 
-- **One seed per setting.** Differences of about 0.5 points or less, including the gap between the two best results, aren't conclusive.
+- **Seeds:** only the two best settings were repeated with 3 seeds. Every other run used a single seed, so differences of about 0.5 points or less between them aren't conclusive.
 - **Hyperparameters were chosen on the validation sets.** The test sets were not used.
 - **Lion and LAMB got 3 learning rates each,** with weight decay kept at its default. AdamW was tuned more thoroughly.
 
@@ -117,4 +117,4 @@ Model checkpoints (`checkpoint_best.pth`, about 360 MB each) are not stored in t
 - X. Chen et al., "Symbolic Discovery of Optimization Algorithms" (Lion), NeurIPS 2023.
 - Y. You et al., "Large Batch Optimization for Deep Learning: Training BERT in 76 Minutes" (LAMB), ICLR 2020.
 
-Acknowledgement: Portions of this research were conducted with the advanced computing resources provided by Texas A&M High Performance Research Computing.
+*[Acknowledgment: replace this line with the exact wording from https://hprc.tamu.edu/research/citations.html]* Portions of this research were conducted with the advanced computing resources provided by Texas A&M High Performance Research Computing.
