@@ -1,5 +1,8 @@
 | Run | Method | Optimizer | Best ep. | I2T R@1 | T2I R@1 | IN Top-1 | Score | IN Top-1 (50k) | Score (50k) | COCO R-mean | s/epoch | Peak GB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| fastclip_v3_adamw_lr1e-4_rho5.5_s1 | fastclip_v3 | adamw | 23 | 15.16 | 11.30 | 26.33 | 17.60 | 27.36 | 17.95 | 29.27 | 116.40 | 13.99 |
+| fastclip_v3_adamw_lr1e-4_rho5.5_s2 | fastclip_v3 | adamw | 27 | 13.84 | 11.03 | 26.59 | 17.15 | 27.71 | 17.52 | 28.66 | 117.77 | 13.99 |
+| fastclip_v3_adamw_lr5e-5_rho5.5 | fastclip_v3 | adamw | 29 | 13.82 | 11.30 | 26.10 | 17.07 | 26.95 | 17.35 | 29.42 | 117.00 | 13.99 |
 | fastclip_v3_adamw_lr1e-4_rho5.5 | fastclip_v3 | adamw | 29 | 13.54 | 10.94 | 26.50 | 16.99 | 27.10 | 17.19 | 28.77 | 115.11 | 13.99 |
 | fastclip_v3_adamw_rho5.5 | fastclip_v3 | adamw | 27 | 13.78 | 10.56 | 25.91 | 16.75 | 26.65 | 17.00 | 28.24 | 114.98 | 13.99 |
 | fastclip_v3_adamw_lr1e-4 | fastclip_v3 | adamw | 25 | 13.22 | 10.80 | 25.69 | 16.57 | 26.33 | 16.78 | 28.32 | 115.74 | 13.99 |

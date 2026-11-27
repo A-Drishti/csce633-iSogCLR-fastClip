@@ -1,7 +1,10 @@
 | Run | Method | Optimizer | Best ep. | I2T R@1 | T2I R@1 | IN Top-1 | Score | IN Top-1 (50k) | Score (50k) | COCO R-mean | s/epoch | Peak GB |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
+| isogclr_adamw_lr1e-4_wd0.1_s2 | isogclr | adamw | 17 | 14.70 | 10.02 | 25.90 | 16.87 | 26.48 | 17.07 | 27.64 | 117.58 | 13.99 |
 | isogclr_adamw_lr1e-4_wd0.1 | isogclr | adamw | 17 | 14.42 | 10.15 | 25.89 | 16.82 | 26.53 | 17.03 | 27.75 | 117.03 | 13.99 |
 | isogclr_adamw_lr5e-5 | isogclr | adamw | 21 | 14.72 | 10.51 | 25.04 | 16.76 | 25.76 | 17.00 | 28.59 | 115.27 | 13.99 |
+| isogclr_adamw_lr5e-5_wd0.1 | isogclr | adamw | 21 | 14.46 | 10.77 | 25.00 | 16.74 | 25.98 | 17.07 | 28.90 | 117.31 | 13.99 |
+| isogclr_adamw_lr1e-4_wd0.1_s1 | isogclr | adamw | 23 | 14.32 | 10.40 | 25.18 | 16.63 | 26.25 | 17.00 | 27.72 | 118.09 | 13.99 |
 | isogclr_adamw_lr1e-4 | isogclr | adamw | 15 | 14.06 | 10.32 | 25.26 | 16.55 | 26.03 | 16.80 | 27.87 | 114.49 | 13.99 |
 | isogclr_adamw_lr1e-4_rho5.0 | isogclr | adamw | 17 | 13.34 | 9.76 | 25.31 | 16.14 | 25.76 | 16.29 | 26.79 | 115.75 | 13.99 |
 | isogclr_adamw_wd0.1 | isogclr | adamw | 21 | 13.14 | 9.58 | 24.36 | 15.69 | 24.69 | 15.81 | 25.94 | 114.10 | 13.99 |
